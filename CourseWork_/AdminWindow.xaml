@@ -1,0 +1,491 @@
+﻿<Window x:Class="CourseWork_.AdminWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:CourseWork_"
+        mc:Ignorable="d"
+        Title="Панель администратора" 
+        Height="750" 
+        Width="1100"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Loaded="Window_Loaded">
+
+    <Border CornerRadius="10" 
+            Background="#F8F9FA" 
+            BorderBrush="#E9ECEF" 
+            BorderThickness="1">
+
+        <Grid Margin="25">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <Grid Grid.Row="0" Margin="0,0,0,20">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel>
+                    <TextBlock Text="Панель администратора" 
+                               FontSize="24" 
+                               FontWeight="Light"
+                               Foreground="#212529"/>
+                    <TextBlock x:Name="WelcomeText"
+                               Text="Добро пожаловать"
+                               FontSize="14"
+                               Foreground="#6C757D"
+                               Margin="0,5,0,0"/>
+                </StackPanel>
+
+                <Button Grid.Column="1"
+                        Content="×" 
+                        Width="30"
+                        Height="30"
+                        Background="Transparent"
+                        BorderThickness="0"
+                        Foreground="#6C757D"
+                        FontSize="20"
+                        Cursor="Hand"
+                        Click="CloseButton_Click"/>
+            </Grid>
+
+            <TabControl Grid.Row="1" 
+                        Background="Transparent" 
+                        BorderThickness="0"
+                        Padding="0,10,0,0">
+
+                <TabItem Header="Пользователи" 
+                         FontSize="14"
+                         Foreground="#6C757D"
+                         Background="Transparent">
+                    <Grid Margin="0,10,0,0">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <Border Grid.Row="0"
+                                Background="White"
+                                CornerRadius="8"
+                                Padding="15"
+                                Margin="0,0,0,15">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="200"/>
+                                </Grid.ColumnDefinitions>
+
+                                <TextBox Grid.Column="0"
+                                         x:Name="SearchUserTextBox"
+                                         Height="35"
+                                         Padding="8"
+                                         BorderBrush="#DEE2E6"
+                                         BorderThickness="1"
+                                         Background="White"
+                                         FontSize="13"
+                                         TextChanged="SearchUserTextBox_TextChanged"
+                                         Text="Поиск пользователей...">
+                                    <TextBox.Resources>
+                                        <Style TargetType="Border">
+                                            <Setter Property="CornerRadius" Value="5"/>
+                                        </Style>
+                                    </TextBox.Resources>
+                                </TextBox>
+
+                                <ComboBox Grid.Column="1"
+                                          x:Name="RoleFilterComboBox"
+                                          Height="35"
+                                          Padding="8"
+                                          BorderBrush="#DEE2E6"
+                                          BorderThickness="1"
+                                          Background="White"
+                                          FontSize="13"
+                                          SelectionChanged="RoleFilterComboBox_SelectionChanged">
+                                    <ComboBox.Resources>
+                                        <Style TargetType="Border">
+                                            <Setter Property="CornerRadius" Value="5"/>
+                                        </Style>
+                                    </ComboBox.Resources>
+                                </ComboBox>
+                            </Grid>
+                        </Border>
+
+                        <Border Grid.Row="1"
+                                Background="White"
+                                CornerRadius="8"
+                                Padding="15">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="*"/>
+                                </Grid.RowDefinitions>
+
+                                <Grid Grid.Row="0" Margin="0,0,0,10">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="50"/>
+                                        <ColumnDefinition Width="150"/>
+                                        <ColumnDefinition Width="150"/>
+                                        <ColumnDefinition Width="150"/>
+                                        <ColumnDefinition Width="200"/>
+                                        <ColumnDefinition Width="120"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <TextBlock Grid.Column="0" Text="#" FontWeight="SemiBold" Foreground="#6C757D" FontSize="12"/>
+                                    <TextBlock Grid.Column="1" Text="Логин" FontWeight="SemiBold" Foreground="#6C757D" FontSize="12"/>
+                                    <TextBlock Grid.Column="2" Text="Имя" FontWeight="SemiBold" Foreground="#6C757D" FontSize="12"/>
+                                    <TextBlock Grid.Column="3" Text="Фамилия" FontWeight="SemiBold" Foreground="#6C757D" FontSize="12"/>
+                                    <TextBlock Grid.Column="4" Text="Роль" FontWeight="SemiBold" Foreground="#6C757D" FontSize="12" HorizontalAlignment="Center"/>
+                                    <TextBlock Grid.Column="5" Text="Действия" FontWeight="SemiBold" Foreground="#6C757D" FontSize="12" HorizontalAlignment="Center"/>
+                                </Grid>
+
+                                <Border Grid.Row="0" Height="1" Background="#E9ECEF" Margin="0,30,0,0"/>
+
+                                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" MaxHeight="300" Margin="0,10,0,0">
+                                    <ItemsControl x:Name="UsersItemsControl">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Grid Margin="0,0,0,10">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="50"/>
+                                                        <ColumnDefinition Width="150"/>
+                                                        <ColumnDefinition Width="150"/>
+                                                        <ColumnDefinition Width="150"/>
+                                                        <ColumnDefinition Width="200"/>
+                                                        <ColumnDefinition Width="120"/>
+                                                    </Grid.ColumnDefinitions>
+
+                                                    <TextBlock Grid.Column="0" Text="{Binding RowNumber}" Foreground="#212529" FontSize="12" VerticalAlignment="Center"/>
+                                                    <TextBlock Grid.Column="1" Text="{Binding Username}" Foreground="#212529" FontSize="12" VerticalAlignment="Center"/>
+                                                    <TextBlock Grid.Column="2" Text="{Binding FirstName}" Foreground="#212529" FontSize="12" VerticalAlignment="Center"/>
+                                                    <TextBlock Grid.Column="3" Text="{Binding LastName}" Foreground="#212529" FontSize="12" VerticalAlignment="Center"/>
+
+                                                    <ComboBox Grid.Column="4" 
+                                                              Height="32" 
+                                                              Width="150"
+                                                              Padding="5" 
+                                                              BorderBrush="#DEE2E6" 
+                                                              BorderThickness="1" 
+                                                              Background="White" 
+                                                              FontSize="12" 
+                                                              SelectionChanged="UserRoleComboBox_SelectionChanged" 
+                                                              Tag="{Binding UserID}"
+                                                              VerticalAlignment="Center">
+                                                        <ComboBoxItem Content="Ожидание"/>
+                                                        <ComboBoxItem Content="Преподаватель"/>
+                                                        <ComboBoxItem Content="Администратор"/>
+                                                    </ComboBox>
+
+                                                    <Button Grid.Column="5" 
+                                                            Content="Удалить" 
+                                                            Height="32" 
+                                                            Width="100"
+                                                            Background="#DC3545" 
+                                                            Foreground="White" 
+                                                            BorderThickness="0" 
+                                                            FontSize="12" 
+                                                            Cursor="Hand" 
+                                                            Tag="{Binding UserID}" 
+                                                            Click="DeleteUser_Click" 
+                                                            HorizontalAlignment="Center"
+                                                            VerticalAlignment="Center"
+                                                            Padding="5,5"/>
+                                                </Grid>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </ScrollViewer>
+                            </Grid>
+                        </Border>
+                    </Grid>
+                </TabItem>
+
+                <TabItem Header="Группы" FontSize="14" Foreground="#6C757D" Background="Transparent">
+                    <Grid Margin="0,10,0,0">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <Border Grid.Row="0" Background="White" CornerRadius="8" Padding="15" Margin="0,0,0,15">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="150"/>
+                                    <ColumnDefinition Width="10"/>
+                                    <ColumnDefinition Width="150"/>
+                                </Grid.ColumnDefinitions>
+
+                                <TextBox Grid.Column="0" x:Name="NewGroupNameTextBox" Height="35" Padding="8" BorderBrush="#DEE2E6" BorderThickness="1" Background="White" FontSize="13" Text="Название новой группы"/>
+                                <TextBox Grid.Column="1" x:Name="NewGroupStudentCountTextBox" Height="35" Padding="8" BorderBrush="#DEE2E6" BorderThickness="1" FontSize="13" Text="Кол-во студентов" IsEnabled="False"/>
+                                <Button Grid.Column="3" Content="Добавить группу" Height="35" Width="130" Background="#28A745" Foreground="White" BorderThickness="0" FontSize="12" Cursor="Hand" Click="AddGroupButton_Click" VerticalAlignment="Center" Padding="5,5"/>
+                            </Grid>
+                        </Border>
+
+                        <Border Grid.Row="1" Background="White" CornerRadius="8" Padding="15">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="*"/>
+                                </Grid.RowDefinitions>
+
+                                <Grid Grid.Row="0" Margin="0,0,0,10">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="50"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="150"/>
+                                        <ColumnDefinition Width="200"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <TextBlock Grid.Column="0" Text="#" FontWeight="SemiBold" Foreground="#6C757D" FontSize="12"/>
+                                    <TextBlock Grid.Column="1" Text="Название группы" FontWeight="SemiBold" Foreground="#6C757D" FontSize="12"/>
+                                    <TextBlock Grid.Column="2" Text="Количество студентов" FontWeight="SemiBold" Foreground="#6C757D" FontSize="12" HorizontalAlignment="Center"/>
+                                    <TextBlock Grid.Column="3" Text="Действия" FontWeight="SemiBold" Foreground="#6C757D" FontSize="12" HorizontalAlignment="Center"/>
+                                </Grid>
+
+                                <Border Grid.Row="0" Height="1" Background="#E9ECEF" Margin="0,30,0,0"/>
+
+                                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" MaxHeight="280" Margin="0,10,0,0">
+                                    <ItemsControl x:Name="GroupsItemsControl">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Grid Margin="0,0,0,10">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="50"/>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="150"/>
+                                                        <ColumnDefinition Width="200"/>
+                                                    </Grid.ColumnDefinitions>
+
+                                                    <TextBlock Grid.Column="0" Text="{Binding RowNumber}" Foreground="#212529" FontSize="12" VerticalAlignment="Center"/>
+                                                    <TextBox Grid.Column="1" Text="{Binding GroupName}" Height="32" Padding="5" BorderBrush="#DEE2E6" BorderThickness="1" Background="White" FontSize="12" Tag="{Binding GroupID}" VerticalAlignment="Center"/>
+                                                    <TextBlock Grid.Column="2" Text="{Binding StudentCount}" Foreground="#212529" FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                    <StackPanel Grid.Column="3" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                                        <Button Content="Сохранить" Height="32" Padding="10,5" Width="90" Background="#28A745" Foreground="White" BorderThickness="0" FontSize="11" Margin="0,0,5,0" Cursor="Hand" Tag="{Binding GroupID}" Click="SaveGroupChanges_Click" VerticalAlignment="Center"/>
+                                                        <Button Content="Удалить" Height="32" Padding="10,5" Width="90" Background="#DC3545" Foreground="White" BorderThickness="0" FontSize="11" Cursor="Hand" Tag="{Binding GroupID}" Click="DeleteGroup_Click" VerticalAlignment="Center"/>
+                                                    </StackPanel>
+                                                </Grid>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </ScrollViewer>
+                            </Grid>
+                        </Border>
+                    </Grid>
+                </TabItem>
+
+                <TabItem Header="Студенты" FontSize="14" Foreground="#6C757D" Background="Transparent">
+                    <Grid Margin="0,10,0,0">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <Border Grid.Row="0" Background="White" CornerRadius="8" Padding="15" Margin="0,0,0,15">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="10"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <Grid Grid.Row="0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="10"/>
+                                        <ColumnDefinition Width="150"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <TextBox Grid.Column="0" x:Name="NewStudentLastNameTextBox" Height="35" Padding="8" BorderBrush="#DEE2E6" BorderThickness="1" Background="White" FontSize="13" Text="Фамилия"/>
+                                    <TextBox Grid.Column="1" x:Name="NewStudentFirstNameTextBox" Height="35" Padding="8" BorderBrush="#DEE2E6" BorderThickness="1" Background="White" FontSize="13" Text="Имя"/>
+                                    <ComboBox Grid.Column="2" x:Name="NewStudentGroupComboBox" Height="35" Padding="8" BorderBrush="#DEE2E6" BorderThickness="1" Background="White" FontSize="13" DisplayMemberPath="GroupName"/>
+                                    <Button Grid.Column="4" Content="Добавить студента" Height="35" Width="150" Background="#28A745" Foreground="White" BorderThickness="0" FontSize="12" Cursor="Hand" Click="AddStudentButton_Click" VerticalAlignment="Center" Padding="5,5"/>
+                                </Grid>
+
+                                <Grid Grid.Row="2">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="200"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <TextBox Grid.Column="0" x:Name="SearchStudentTextBox" Height="35" Padding="8" BorderBrush="#DEE2E6" BorderThickness="1" Background="White" FontSize="13" TextChanged="SearchStudentTextBox_TextChanged" Text="Поиск студентов..."/>
+                                    <ComboBox Grid.Column="1" x:Name="StudentGroupFilterComboBox" Height="35" Padding="8" BorderBrush="#DEE2E6" BorderThickness="1" Background="White" FontSize="13" SelectionChanged="StudentGroupFilterComboBox_SelectionChanged" DisplayMemberPath="GroupName"/>
+                                </Grid>
+                            </Grid>
+                        </Border>
+
+                        <Border Grid.Row="1" Background="White" CornerRadius="8" Padding="15">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="*"/>
+                                </Grid.RowDefinitions>
+
+                                <Grid Grid.Row="0" Margin="0,0,0,10">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="50"/>
+                                        <ColumnDefinition Width="150"/>
+                                        <ColumnDefinition Width="150"/>
+                                        <ColumnDefinition Width="150"/>
+                                        <ColumnDefinition Width="250"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <TextBlock Grid.Column="0" Text="#" FontWeight="SemiBold" Foreground="#6C757D" FontSize="12"/>
+                                    <TextBlock Grid.Column="1" Text="Фамилия" FontWeight="SemiBold" Foreground="#6C757D" FontSize="12"/>
+                                    <TextBlock Grid.Column="2" Text="Имя" FontWeight="SemiBold" Foreground="#6C757D" FontSize="12"/>
+                                    <TextBlock Grid.Column="3" Text="Группа" FontWeight="SemiBold" Foreground="#6C757D" FontSize="12"/>
+                                    <TextBlock Grid.Column="4" Text="Действия" FontWeight="SemiBold" Foreground="#6C757D" FontSize="12" HorizontalAlignment="Center"/>
+                                </Grid>
+
+                                <Border Grid.Row="0" Height="1" Background="#E9ECEF" Margin="0,30,0,0"/>
+
+                                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" MaxHeight="280" Margin="0,10,0,0">
+                                    <ItemsControl x:Name="StudentsItemsControl">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Grid Margin="0,0,0,10">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="50"/>
+                                                        <ColumnDefinition Width="150"/>
+                                                        <ColumnDefinition Width="150"/>
+                                                        <ColumnDefinition Width="150"/>
+                                                        <ColumnDefinition Width="250"/>
+                                                    </Grid.ColumnDefinitions>
+
+                                                    <TextBlock Grid.Column="0" Text="{Binding RowNumber}" Foreground="#212529" FontSize="12" VerticalAlignment="Center"/>
+                                                    <TextBox Grid.Column="1" Text="{Binding LastName}" Height="32" Padding="5" BorderBrush="#DEE2E6" BorderThickness="1" Background="White" FontSize="12" Tag="{Binding StudentId}" VerticalAlignment="Center"/>
+                                                    <TextBox Grid.Column="2" Text="{Binding FirstName}" Height="32" Padding="5" BorderBrush="#DEE2E6" BorderThickness="1" Background="White" FontSize="12" Tag="{Binding StudentId}" VerticalAlignment="Center"/>
+                                                    <ComboBox Grid.Column="3" 
+                                                              Height="32" 
+                                                              Width="140"
+                                                              Padding="5" 
+                                                              BorderBrush="#DEE2E6" 
+                                                              BorderThickness="1" 
+                                                              Background="White" 
+                                                              FontSize="12" 
+                                                              ItemsSource="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Window}}, Path=DataContext.GroupsList}" 
+                                                              DisplayMemberPath="GroupName" 
+                                                              SelectedItem="{Binding Group}" 
+                                                              SelectionChanged="StudentGroupComboBox_SelectionChanged" 
+                                                              Tag="{Binding StudentId}"
+                                                              VerticalAlignment="Center"/>
+                                                    <StackPanel Grid.Column="4" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                                        <Button Content="Сохранить" Height="32" Padding="10,5" Width="90" Background="#28A745" Foreground="White" BorderThickness="0" FontSize="11" Margin="0,0,5,0" Cursor="Hand" Tag="{Binding StudentId}" Click="SaveStudentChanges_Click" VerticalAlignment="Center"/>
+                                                        <Button Content="Удалить" Height="32" Padding="10,5" Width="90" Background="#DC3545" Foreground="White" BorderThickness="0" FontSize="11" Cursor="Hand" Tag="{Binding StudentId}" Click="DeleteStudent_Click" VerticalAlignment="Center"/>
+                                                    </StackPanel>
+                                                </Grid>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </ScrollViewer>
+                            </Grid>
+                        </Border>
+                    </Grid>
+                </TabItem>
+
+                <TabItem Header="Посещаемость" FontSize="14" Foreground="#6C757D" Background="Transparent">
+                    <Grid Margin="0,10,0,0">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <Border Grid.Row="0" Background="White" CornerRadius="8" Padding="15" Margin="0,0,0,15">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="200"/>
+                                    <ColumnDefinition Width="10"/>
+                                    <ColumnDefinition Width="150"/>
+                                </Grid.ColumnDefinitions>
+
+                                <TextBox Grid.Column="0" x:Name="AttendanceSearchTextBox" Height="35" Padding="8" BorderBrush="#DEE2E6" BorderThickness="1" Background="White" FontSize="13" TextChanged="AttendanceSearchTextBox_TextChanged" Text="Поиск студентов..."/>
+                                <ComboBox Grid.Column="1" x:Name="AttendanceGroupComboBox" Height="35" Padding="8" BorderBrush="#DEE2E6" BorderThickness="1" Background="White" FontSize="13" SelectionChanged="AttendanceGroupComboBox_SelectionChanged" DisplayMemberPath="GroupName"/>
+                                <Button Grid.Column="3" Content="📊 Статистика" Height="35" Width="120" Background="#6C757D" Foreground="White" BorderThickness="0" FontSize="12" Cursor="Hand" Click="ShowStatistics_Click" VerticalAlignment="Center" Padding="5,5"/>
+                            </Grid>
+                        </Border>
+
+                        <Border Grid.Row="1" Background="White" CornerRadius="8" Padding="15">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="*"/>
+                                </Grid.RowDefinitions>
+
+                                <Grid Grid.Row="0" Margin="0,0,0,10">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="50"/>
+                                        <ColumnDefinition Width="150"/>
+                                        <ColumnDefinition Width="150"/>
+                                        <ColumnDefinition Width="150"/>
+                                        <ColumnDefinition Width="120"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <TextBlock Grid.Column="0" Text="#" FontWeight="SemiBold" Foreground="#6C757D" FontSize="12"/>
+                                    <TextBlock Grid.Column="1" Text="Фамилия" FontWeight="SemiBold" Foreground="#6C757D" FontSize="12"/>
+                                    <TextBlock Grid.Column="2" Text="Имя" FontWeight="SemiBold" Foreground="#6C757D" FontSize="12"/>
+                                    <TextBlock Grid.Column="3" Text="Группа" FontWeight="SemiBold" Foreground="#6C757D" FontSize="12"/>
+                                    <TextBlock Grid.Column="4" Text="Статус" FontWeight="SemiBold" Foreground="#6C757D" FontSize="12" HorizontalAlignment="Center"/>
+                                    <TextBlock Grid.Column="5" Text="Время отметки" FontWeight="SemiBold" Foreground="#6C757D" FontSize="12" HorizontalAlignment="Center"/>
+                                </Grid>
+
+                                <Border Grid.Row="0" Height="1" Background="#E9ECEF" Margin="0,30,0,0"/>
+
+                                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" MaxHeight="280" Margin="0,10,0,0">
+                                    <ItemsControl x:Name="AttendanceItemsControl">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Grid Margin="0,0,0,10">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="50"/>
+                                                        <ColumnDefinition Width="150"/>
+                                                        <ColumnDefinition Width="150"/>
+                                                        <ColumnDefinition Width="150"/>
+                                                        <ColumnDefinition Width="120"/>
+                                                        <ColumnDefinition Width="*"/>
+                                                    </Grid.ColumnDefinitions>
+
+                                                    <TextBlock Grid.Column="0" Text="{Binding RowNumber}" Foreground="#212529" FontSize="12" VerticalAlignment="Center"/>
+                                                    <TextBlock Grid.Column="1" Text="{Binding LastName}" Foreground="#212529" FontSize="12" VerticalAlignment="Center"/>
+                                                    <TextBlock Grid.Column="2" Text="{Binding FirstName}" Foreground="#212529" FontSize="12" VerticalAlignment="Center"/>
+                                                    <TextBlock Grid.Column="3" Text="{Binding GroupName}" Foreground="#212529" FontSize="12" VerticalAlignment="Center"/>
+
+                                                    <Border Grid.Column="4" Background="{Binding StatusColor}" CornerRadius="3" Padding="4,2" HorizontalAlignment="Center" Width="100" Height="28">
+                                                        <TextBlock Text="{Binding StatusText}" Foreground="White" FontSize="10" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                    </Border>
+
+                                                    <TextBlock Grid.Column="5" Text="{Binding MarkedTime, StringFormat=dd.MM.yyyy HH:mm}" Foreground="#6C757D" FontSize="11" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                </Grid>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </ScrollViewer>
+                            </Grid>
+                        </Border>
+                    </Grid>
+                </TabItem>
+            </TabControl>
+
+            <Border Grid.Row="2" Background="#F8F9FA" CornerRadius="5" Padding="12" Margin="0,15,0,0" BorderBrush="#E9ECEF" BorderThickness="1">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock x:Name="BottomInfoText" Grid.Column="0" Text="Всего пользователей: 0" Foreground="#6C757D" FontSize="12"/>
+                    <Button Grid.Column="1" Content="Выйти" Height="32" Padding="15,5" Width="80" Background="Transparent" BorderBrush="#DEE2E6" BorderThickness="1" Foreground="#6C757D" FontSize="12" Cursor="Hand" Click="LogoutButton_Click" VerticalAlignment="Center"/>
+                </Grid>
+            </Border>
+        </Grid>
+    </Border>
+</Window>
